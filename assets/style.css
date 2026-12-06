@@ -1,0 +1,119 @@
+/* VOICE work: 分析室の机で使う、正確で静かな道具
+   IDEA 試薬調製ノート。条件を入れると「何を何mL取るか」が一行で出る
+   PICTURE 大きな分取量・秤量値と手順。標準液列では分取量のバー付き表
+   COLOUR 白地、コバルト #1240e0 の帯、薄い #eef2ff の結果区画
+   TYPE Space Grotesk（数値）+ Noto Sans JP（本文）
+   LAYOUT PCは左に入力・右に結果。スマホは入力→結果の順 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#10131c,#e8ecf8);--mute:light-dark(#525a6e,#a3abc2);--line:light-dark(#d5dbec,#28304a);--zone:light-dark(#eef2ff,#121a33);--cobalt:light-dark(#1240e0,#5b82ff);--hi:light-dark(#0b2a9c,#c9d6ff);--field:light-dark(#ffffff,#0e1428);--warn:light-dark(#b3261e,#ff8a80);--warnbg:light-dark(#fdecea,#3a1512);--edge:light-dark(#9aa8d4,#3c4a78)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;padding-block:22px 0}
+.strip h1{margin:0;font:700 clamp(26px,4vw,40px)/1.15 "Space Grotesk","Noto Sans JP",sans-serif}
+.strip p{margin:6px 0 16px;color:#dbe4ff;font-size:15px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#dbe4ff;text-decoration:none;padding:10px 16px;border-radius:6px 6px 0 0;font-weight:500;font-size:15px;white-space:nowrap}
+.tabs a:hover{color:#fff;background:#2552f0}
+.tabs a[aria-current=true]{background:var(--bg);color:var(--ink)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding-block:24px}
+.panel{border:1px solid var(--line);border-radius:6px;padding:20px;background:var(--field)}
+.res{background:var(--zone);border-color:transparent;align-self:start;position:sticky;top:16px}
+label,.lab{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.row{margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+select,input,textarea{font:16px "Space Grotesk","Noto Sans JP",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:4px;padding:10px 12px;width:100%;min-height:44px}
+textarea{resize:vertical;min-height:64px}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--cobalt);outline-offset:1px;border-color:var(--cobalt)}
+.unit{position:relative}
+.unit input{padding-right:64px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;pointer-events:none}
+.vu{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;gap:8px;align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px "Noto Sans JP",sans-serif;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button:hover{border-color:var(--cobalt)}
+.seg button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.out{font:700 clamp(36px,5.5vw,60px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--hi);overflow-wrap:anywhere}
+.out.multi{font-size:clamp(28px,3.6vw,40px)}
+.out small{font-size:.4em;font-weight:500;color:var(--mute);margin-left:.25em}
+.sub{font:500 16px "Space Grotesk","Noto Sans JP",sans-serif;color:var(--mute);margin-top:6px}
+.steps{margin:16px 0 0;padding:16px 0 0 1.4em;border-top:1px solid var(--line);font-size:15px}
+.steps li{margin:4px 0}
+.steps b,.calc b{color:var(--cobalt);font-family:"Space Grotesk","Noto Sans JP",sans-serif}
+.calc{font:14px/1.7 "Space Grotesk","Noto Sans JP",sans-serif;color:var(--mute);margin-top:12px;overflow-wrap:anywhere}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:4px;padding:8px 12px;font-size:14px;margin-top:12px}
+.note{font-size:13px;color:var(--mute)}
+.fh,.rh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:0 0 16px}
+.rh::before{content:"";width:12px;height:12px;border-radius:3px;flex:none}
+.fh{font-size:17px}
+.rh{color:var(--cobalt)}
+.rh::before{background:var(--cobalt)}
+.no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cobalt);color:#fff;font:700 13px/1 "Space Grotesk",sans-serif;font-style:normal;margin-right:8px;flex:none}
+label:has(.no),.lab:has(.no){display:flex;align-items:center;color:var(--ink);font-size:15px;font-weight:700;margin-bottom:8px}
+.howto{margin:20px 0 0;padding:10px 14px;border-radius:6px;background:var(--zone);font-size:15px}
+.more{border:1px dashed var(--edge);border-radius:6px;padding:10px 14px;margin-top:4px}
+.more summary{font-weight:500;font-size:14px;color:var(--mute)}
+.more[open] summary{margin-bottom:12px}
+.cond{margin-top:12px;background:var(--field)}
+.cond summary b{color:var(--ink)}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl label{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:4px;padding:6px 10px;margin:0;color:var(--ink);font:500 14px "Space Grotesk",sans-serif;cursor:pointer}
+.fl input{width:16px;min-height:16px;height:16px;margin:0}
+.inl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.inl select{width:auto}
+.alt{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.alt button{font:500 13px "Noto Sans JP",sans-serif;border:1px solid var(--edge);background:var(--field);color:var(--ink);border-radius:4px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.alt tr.on td{font-weight:700;color:var(--cobalt)}
+.prep{margin:0 0 12px;padding:0;list-style:none;font-size:15px}
+.prep li{padding:6px 0;border-bottom:1px solid var(--line)}
+.prep b{color:var(--hi);font-family:"Space Grotesk","Noto Sans JP",sans-serif}
+td.blank{color:var(--mute)}
+.mrow{display:grid;grid-template-columns:2.2em minmax(0,1fr) 8.5em;gap:8px;align-items:center;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin-bottom:12px}
+.chk input{width:20px;min-height:20px;height:20px}
+.sub-box{border-left:3px solid var(--zone);padding-left:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td.n{font-family:"Space Grotesk";font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n b{font-size:17px;color:var(--hi)}
+.bar{height:10px;background:var(--cobalt);border-radius:2px;min-width:2px}
+.scroll{overflow-x:auto}
+tr.bad td{color:var(--warn)}
+h2{font:700 24px/1.3 "Noto Sans JP",sans-serif;margin:0 0 12px}
+h3{font:700 17px/1.4 "Noto Sans JP",sans-serif;margin:20px 0 6px}
+section.info{padding-block:28px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.formula{background:var(--zone);padding:12px 16px;border-radius:6px;font:500 16px/1.8 "Space Grotesk","Noto Sans JP",sans-serif;overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0}
+footer{padding-block:24px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.res{position:static;padding:16px}.out{font-size:38px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 5px}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.brand{color:#dbe4ff;text-decoration:none;font-size:14px;font-weight:500}
+.brand:hover{color:#fff;text-decoration:underline}
+.strip h1{margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding-block:24px}
+.card{display:block;border:1px solid var(--edge);border-radius:8px;padding:20px;text-decoration:none;color:var(--ink);background:var(--field)}
+.card:hover{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
+.card h2{font-size:20px;margin:0 0 6px;color:var(--cobalt)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .ex{display:block;margin-top:10px;font:500 14px "Space Grotesk","Noto Sans JP",sans-serif;color:var(--ink)}
+.rel{padding-block:24px;border-top:1px solid var(--line)}
+.rel ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.rel a{display:inline-block;border:1px solid var(--edge);border-radius:4px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:15px}
+.rel a:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.lead{font-size:16px;max-width:70ch}
+.gl{margin-top:12px}
+.gl dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.gl dt{font-weight:700}
+.gl dd{margin:0;color:var(--ink)}
+@media(max-width:600px){.gl dl{grid-template-columns:minmax(0,1fr)}.gl dd{margin-bottom:8px}}
+.howto+.warn{margin-top:12px}
+.warn a{color:inherit;font-weight:700}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>塩酸・硫酸・NaOHの調製計算｜1 mol/L・1 Nの作り方</title>
+<meta name="description" content="塩酸・硫酸・硝酸・りん酸・酢酸・アンモニア水・水酸化ナトリウムなど市販試薬から、1 mol/L や 0.1 N などの溶液を作るときの分取量（mL）・秤量値（g）と手順を計算する無料ツール。">
+<meta property="og:title" content="塩酸・硫酸・NaOHの調製計算｜1 mol/L・1 Nの作り方">
+<meta property="og:description" content="塩酸・硫酸・硝酸・りん酸・酢酸・アンモニア水・水酸化ナトリウムなど市販試薬から、1 mol/L や 0.1 N などの溶液を作るときの分取量（mL）・秤量値（g）と手順を計算する無料ツール。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="strip pad"><div class="wrap">
+<a class="brand" href="../">水溶液の濃度計算ツール集</a>
+<h1>酸・アルカリの調製計算</h1>
+<p>塩酸、硫酸、硝酸、アンモニア水、水酸化ナトリウムなどの市販試薬から、mol/L・規定度（N）・mg/L・% の溶液を作るときの分取量や秤量値を計算します。</p>
+<nav class="tabs" id="tabs">
+<a href="../acid/" data-v="acid" aria-current="true">酸・アルカリの調製</a>
+<a href="../dilution/" data-v="dilution" aria-current="false">薄め方・段階希釈</a>
+<a href="../standard/" data-v="standard" aria-current="false">標準液列・分取量</a>
+<a href="../internal-standard/" data-v="internal-standard" aria-current="false">内部標準液</a>
+<a href="../percent/" data-v="percent" aria-current="false">%・mg/L・mol/L換算</a>
+</nav>
+</div></header>
+
+<main class="pad"><div class="wrap">
+<p class="howto">番号の順に白い欄へ入力すると、青い欄に結果が自動で表示されます。</p>
+<details class="more gl"><summary>言葉の意味がわからないとき（用語の説明）</summary><dl><dt>分取</dt><dd>ピペットなどで、決まった量の液をはかり取ること。</dd><dt>定容</dt><dd>全量フラスコの標線まで水を加えて、決まった体積に合わせること。</dd><dt>全量フラスコ</dt><dd>メスフラスコとも呼びます。標線まで入れると決まった体積になる、首の細いフラスコ。</dd><dt>共洗い</dt><dd>中身を移したあと、少量の水で容器をすすぎ、すすいだ水も一緒に移すこと。中身を残さないために行います。</dd><dt>モル濃度（mol/L）</dt><dd>溶液1 L に溶けている物質の量（mol）。</dd><dt>規定度（N）</dt><dd>酸や塩基として働く量で数えた濃度。モル濃度 × 価数。</dd><dt>価数</dt><dd>1分子が出す H⁺（酸）や OH⁻（塩基）の数。塩酸は1、硫酸は2。</dd><dt>ファクター</dt><dd>規定液の実際の濃度と、表示している濃度の比。標定（濃度がわかっている物質との滴定）で求めます。</dd></dl></details>
+<!-- 1 酸・アルカリ -->
+<div class="view" id="v-acid">
+<div class="tool">
+<form class="panel" autocomplete="off">
+  <div class="fh">ここに入力</div>
+  <div class="row"><label for="a-reag"><i class="no">1</i>試薬を選ぶ</label><select id="a-reag"></select></div>
+  <div class="row"><label for="a-c"><i class="no">2</i>作りたい濃度</label>
+    <div class="vu"><input id="a-c" inputmode="decimal" value="1"><select id="a-cu"><option value="M">mol/L</option><option value="N">N（規定）</option><option value="mg">mg/L</option><option value="wv">%（w/v）</option></select></div></div>
+  <div class="row"><label for="a-v"><i class="no">3</i>仕上がり量</label><div class="unit"><input id="a-v" inputmode="decimal" value="1000"><span>mL</span></div>
+    <div class="seg" style="margin-top:8px" data-for="a-v"><button type="button" data-x="100">100</button><button type="button" data-x="250">250</button><button type="button" data-x="500">500</button><button type="button" data-x="1000">1000</button></div></div>
+  <details class="more" id="a-more"><summary>試薬の濃度・密度・分子量（通常は変更不要）</summary>
+  <div class="row two">
+    <div><label for="a-pct" id="a-pctl">市販品の濃度</label><div class="unit"><input id="a-pct" inputmode="decimal"><span>%</span></div></div>
+    <div id="a-dbox"><label for="a-d">密度</label><div class="unit"><input id="a-d" inputmode="decimal"><span>g/mL</span></div></div>
+  </div>
+  <div class="row two">
+    <div><label for="a-m">分子量</label><div class="unit"><input id="a-m" inputmode="decimal"><span>g/mol</span></div></div>
+    <div><label for="a-n">価数（規定度用）</label><input id="a-n" inputmode="numeric"></div>
+  </div>
+  <p class="note" style="margin:0">ラベルや試験成績書の値と違うときだけ書き換えてください。</p>
+  </details>
+</form>
+<div class="panel res" aria-live="polite">
+  <div class="rh">結果（自動で計算）</div>
+  <div class="lab" id="a-lab">量り取る量</div>
+  <div class="out" id="a-out">–</div>
+  <div class="sub" id="a-sub"></div>
+  <ol class="steps" id="a-steps"></ol>
+  <div class="calc" id="a-calc"></div>
+  <div class="warn" id="a-warn" hidden></div>
+</div>
+</div>
+</div>
+
+<section class="info cols">
+  <div>
+    <h2>計算式</h2>
+    <h3>市販の酸・アルカリの濃度</h3><div class="formula">モル濃度 = 濃度(%) × 密度(g/mL) × 10 ÷ 分子量<br>規定度 N = モル濃度 × 価数</div>
+<p>例：塩酸 36%・密度 1.18 なら 36 × 1.18 × 10 ÷ 36.46 ≒ 11.7 mol/L です。1 mol/L を 1 L 作るには 1000 ÷ 11.7 ≒ 85.8 mL を分取します。</p>
+<h3>固体試薬の秤量値</h3><div class="formula">秤量値(g) = 目標濃度(mol/L) × 分子量 × 液量(L) ÷ 純度</div>
+  </div>
+  <div>
+    <h2>よくある質問</h2>
+    <details><summary>市販の塩酸は何 mol/L ですか？</summary><p>濃度 36%、密度 1.18 g/mL の場合、36 × 1.18 × 10 ÷ 36.46 で約 11.7 mol/L です。製品によって 35〜37% の幅があります。</p></details>
+<details><summary>規定度（N）とモル濃度（mol/L）の違いは？</summary><p>規定度は、酸や塩基として働く H⁺ や OH⁻ の量で数えた濃度で、モル濃度に価数を掛けた値です。硫酸は価数 2 なので、0.5 mol/L の硫酸が 1 N になります。</p></details>
+<details><summary>計算どおりに作れば正確な濃度になりますか？</summary><p>市販の酸は濃度に幅があり、水酸化ナトリウムは空気中の水分や二酸化炭素を吸うため、計算値は目安です。滴定に使う規定液は、調製後に標定してファクターを求めてください。</p></details>
+<details><summary>硫酸を薄めるときの注意は？</summary><p>硫酸は水と混ぜると強く発熱します。必ず水に硫酸を少しずつ加え、逆に硫酸へ水を注がないでください。</p></details>
+  </div>
+</section>
+<section class="rel"><h2>ほかの計算ツール</h2><ul><li><a href="../dilution/">希釈計算（薄め方・段階希釈）</a></li><li><a href="../standard/">標準液列（検量線）の分取量計算</a></li><li><a href="../internal-standard/">内部標準液の調製計算</a></li><li><a href="../percent/">濃度の単位換算（%・mg/L・mol/L）</a></li></ul></section>
+</div></main>
+
+<footer class="pad"><div class="wrap">市販試薬の濃度・密度は一般的な試薬特級の代表値です。実際の値はラベルや試験成績書で確認してください。計算結果は目安としてご利用ください。</div></footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/acid.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "市販の塩酸は何 mol/L ですか？", "acceptedAnswer": {"@type": "Answer", "text": "濃度 36%、密度 1.18 g/mL の場合、36 × 1.18 × 10 ÷ 36.46 で約 11.7 mol/L です。製品によって 35〜37% の幅があります。"}}, {"@type": "Question", "name": "規定度（N）とモル濃度（mol/L）の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "規定度は、酸や塩基として働く H⁺ や OH⁻ の量で数えた濃度で、モル濃度に価数を掛けた値です。硫酸は価数 2 なので、0.5 mol/L の硫酸が 1 N になります。"}}, {"@type": "Question", "name": "計算どおりに作れば正確な濃度になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "市販の酸は濃度に幅があり、水酸化ナトリウムは空気中の水分や二酸化炭素を吸うため、計算値は目安です。滴定に使う規定液は、調製後に標定してファクターを求めてください。"}}, {"@type": "Question", "name": "硫酸を薄めるときの注意は？", "acceptedAnswer": {"@type": "Answer", "text": "硫酸は水と混ぜると強く発熱します。必ず水に硫酸を少しずつ加え、逆に硫酸へ水を注がないでください。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>濃度換算ツール｜%・mg/L・mol/L・規定度を一括変換</title>
+<meta name="description" content="% と mg/L と mol/L の換算を一度にできる無料ツール。%（w/v）・%（w/w）・g/L・mg/L・µg/L・mol/L・mmol/L・規定度（N）を相互変換し、溶液を調製するときに溶かす量（g）も計算します。">
+<meta property="og:title" content="濃度換算ツール｜%・mg/L・mol/L・規定度を一括変換">
+<meta property="og:description" content="% と mg/L と mol/L の換算を一度にできる無料ツール。%（w/v）・%（w/w）・g/L・mg/L・µg/L・mol/L・mmol/L・規定度（N）を相互変換し、溶液を調製するときに溶かす量（g）も計算します。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="strip pad"><div class="wrap">
+<a class="brand" href="../">水溶液の濃度計算ツール集</a>
+<h1>濃度の単位換算（%・mg/L・mol/L）</h1>
+<p>%（w/v）、%（w/w）、g/L、mg/L、µg/L、mol/L、mmol/L、規定度（N）を一度に換算し、調製に必要な溶質の量も計算します。</p>
+<nav class="tabs" id="tabs">
+<a href="../acid/" data-v="acid" aria-current="false">酸・アルカリの調製</a>
+<a href="../dilution/" data-v="dilution" aria-current="false">薄め方・段階希釈</a>
+<a href="../standard/" data-v="standard" aria-current="false">標準液列・分取量</a>
+<a href="../internal-standard/" data-v="internal-standard" aria-current="false">内部標準液</a>
+<a href="../percent/" data-v="percent" aria-current="true">%・mg/L・mol/L換算</a>
+</nav>
+</div></header>
+
+<main class="pad"><div class="wrap">
+<p class="howto">番号の順に白い欄へ入力すると、青い欄に結果が自動で表示されます。</p>
+<details class="more gl"><summary>言葉の意味がわからないとき（用語の説明）</summary><dl><dt>%（w/v）</dt><dd>溶液100 mL 中に溶けている物質の g 数。</dd><dt>%（w/w）</dt><dd>溶液100 g 中に溶けている物質の g 数。</dd><dt>モル濃度（mol/L）</dt><dd>溶液1 L に溶けている物質の量（mol）。</dd><dt>規定度（N）</dt><dd>酸や塩基として働く量で数えた濃度。モル濃度 × 価数。</dd><dt>価数</dt><dd>1分子が出す H⁺（酸）や OH⁻（塩基）の数。塩酸は1、硫酸は2。</dd></dl></details>
+<!-- 3 % 換算 -->
+<div class="view" id="v-percent">
+<div class="tool">
+<form class="panel" autocomplete="off">
+  <div class="fh">ここに入力</div>
+  <div class="row"><label for="p-sub"><i class="no">1</i>物質を選ぶ</label><select id="p-sub"></select></div>
+  <div class="row"><label for="p-c"><i class="no">2</i>調製したい濃度</label>
+    <div class="vu"><input id="p-c" inputmode="decimal" value="0.9"><select id="p-cu"></select></div></div>
+  <div class="row"><label for="p-v"><i class="no">3</i>調製する量</label><div class="unit"><input id="p-v" inputmode="decimal" value="1000"><span>mL</span></div>
+    <div class="seg" style="margin-top:8px" data-for="p-v"><button type="button" data-x="100">100</button><button type="button" data-x="250">250</button><button type="button" data-x="500">500</button><button type="button" data-x="1000">1000</button></div></div>
+  <details class="more" id="p-more"><summary>分子量・価数・密度（通常は変更不要）</summary>
+  <div class="row two">
+    <div><label for="p-m">分子量</label><div class="unit"><input id="p-m" inputmode="decimal"><span>g/mol</span></div></div>
+    <div><label for="p-n">価数</label><input id="p-n" inputmode="numeric"></div>
+  </div>
+  <div class="row"><label for="p-d">溶液の密度</label><div class="unit"><input id="p-d" inputmode="decimal" value="1.00"><span>g/mL</span></div></div>
+  <p class="note" style="margin:0">密度は %（w/w）との換算にだけ使います。薄い水溶液なら 1.00 のままで構いません。</p>
+  </details>
+</form>
+<div class="panel res" aria-live="polite">
+  <div class="rh">結果（自動で計算）</div>
+  <div class="lab" id="p-lab">溶かす量</div>
+  <div class="out" id="p-out">–</div>
+  <div class="sub" id="p-sub2"></div>
+  <div class="warn" id="p-warn" hidden></div>
+  <p class="note" id="p-note" hidden></p>
+  <div class="scroll" style="margin-top:14px"><table id="p-tab"></table></div>
+</div>
+</div>
+</div>
+
+<section class="info cols">
+  <div>
+    <h2>計算式</h2>
+    <h3>% と mg/L</h3><div class="formula">1 %（w/v）= 10 g/L = 10,000 mg/L<br>%（w/w）→ g/L は × 密度 × 10</div>
+<h3>mg/L と mol/L</h3><div class="formula">mol/L = mg/L ÷ 1000 ÷ 分子量<br>規定度 N = mol/L × 価数</div>
+  </div>
+  <div>
+    <h2>よくある質問</h2>
+    <details><summary>ppm と mg/L は同じですか？</summary><p>薄い水溶液では、密度をほぼ 1 g/mL とみなせるので 1 ppm ≒ 1 mg/L として扱われます。濃い溶液や密度が 1 から離れる溶液では一致しません。</p></details>
+<details><summary>%（w/v）と %（w/w）の違いは？</summary><p>%（w/v）は溶液 100 mL 中の溶質の g 数、%（w/w）は溶液 100 g 中の溶質の g 数です。換算には溶液の密度が必要です。</p></details>
+<details><summary>水和物の試薬はどう計算しますか？</summary><p>チオ硫酸ナトリウム五水和物のように水和水を含む試薬は、水和水を含めた分子量で秤量値を計算します。</p></details>
+  </div>
+</section>
+<section class="rel"><h2>ほかの計算ツール</h2><ul><li><a href="../acid/">酸・アルカリの調製計算</a></li><li><a href="../dilution/">希釈計算（薄め方・段階希釈）</a></li><li><a href="../standard/">標準液列（検量線）の分取量計算</a></li><li><a href="../internal-standard/">内部標準液の調製計算</a></li></ul></section>
+</div></main>
+
+<footer class="pad"><div class="wrap">市販試薬の濃度・密度は一般的な試薬特級の代表値です。実際の値はラベルや試験成績書で確認してください。計算結果は目安としてご利用ください。</div></footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/percent.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ppm と mg/L は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "薄い水溶液では、密度をほぼ 1 g/mL とみなせるので 1 ppm ≒ 1 mg/L として扱われます。濃い溶液や密度が 1 から離れる溶液では一致しません。"}}, {"@type": "Question", "name": "%（w/v）と %（w/w）の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "%（w/v）は溶液 100 mL 中の溶質の g 数、%（w/w）は溶液 100 g 中の溶質の g 数です。換算には溶液の密度が必要です。"}}, {"@type": "Question", "name": "水和物の試薬はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "チオ硫酸ナトリウム五水和物のように水和水を含む試薬は、水和水を含めた分子量で秤量値を計算します。"}}]}</script>
+</body>
+</html>

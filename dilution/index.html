@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>希釈計算ツール｜1:100・(1+99)の薄め方と段階希釈の分取量</title>
+<meta name="description" content="100倍希釈や (1+99) の薄め方、1000 mg/L から 10 µg/L などの濃度指定の希釈で、分取量と手順を計算する無料ツール。分取量が小さいときは段階希釈（最大3段階）をホールピペットの容量で提案します。">
+<meta property="og:title" content="希釈計算ツール｜1:100・(1+99)の薄め方と段階希釈の分取量">
+<meta property="og:description" content="100倍希釈や (1+99) の薄め方、1000 mg/L から 10 µg/L などの濃度指定の希釈で、分取量と手順を計算する無料ツール。分取量が小さいときは段階希釈（最大3段階）をホールピペットの容量で提案します。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="strip pad"><div class="wrap">
+<a class="brand" href="../">水溶液の濃度計算ツール集</a>
+<h1>希釈計算（薄め方・段階希釈）</h1>
+<p>希釈倍率、JIS の混合比 (1+99)、原液と目標の濃度のどれからでも、分取量と手順を計算します。分取量が少なすぎるときは、2〜3段階の段階希釈を提案します。</p>
+<nav class="tabs" id="tabs">
+<a href="../acid/" data-v="acid" aria-current="false">酸・アルカリの調製</a>
+<a href="../dilution/" data-v="dilution" aria-current="true">薄め方・段階希釈</a>
+<a href="../standard/" data-v="standard" aria-current="false">標準液列・分取量</a>
+<a href="../internal-standard/" data-v="internal-standard" aria-current="false">内部標準液</a>
+<a href="../percent/" data-v="percent" aria-current="false">%・mg/L・mol/L換算</a>
+</nav>
+</div></header>
+
+<main class="pad"><div class="wrap">
+<p class="howto">番号の順に白い欄へ入力すると、青い欄に結果が自動で表示されます。</p>
+<p class="warn">市販の濃い酸・アルカリ（塩酸、硫酸、水酸化ナトリウムなど）を薄めるときは、<a href="../acid/">酸・アルカリの調製ページ</a>を使ってください。酸を薄めるときは、必ず水に酸を加えます（酸に水を注がない）。</p>
+<details class="more gl"><summary>言葉の意味がわからないとき（用語の説明）</summary><dl><dt>分取</dt><dd>ピペットなどで、決まった量の液をはかり取ること。</dd><dt>定容</dt><dd>全量フラスコの標線まで水を加えて、決まった体積に合わせること。</dd><dt>全量フラスコ</dt><dd>メスフラスコとも呼びます。標線まで入れると決まった体積になる、首の細いフラスコ。</dd><dt>ホールピペット</dt><dd>決まった1つの体積（1, 2, 5, 10 mL など）を正確にはかるピペット。</dd><dt>メスピペット</dt><dd>目盛りが付いていて、いろいろな体積をはかれるピペット。ホールピペットより精度は少し下がります。</dd><dt>マイクロシリンジ</dt><dd>µL（1000分の1 mL）単位の少量をはかる、注射器の形をした器具。</dd><dt>希釈倍率</dt><dd>何倍に薄めたか。100倍なら、原液1に水を加えて全体を100にします。</dd><dt>(1+99)</dt><dd>JIS の書き方で、原液1に水99を混ぜること（100倍）。</dd><dt>中間液（使用液）</dt><dd>原液をいったん薄めて作る、途中の濃さの液。分取量を量りやすくするために使います。</dd></dl></details>
+<!-- 2 薄め方 -->
+<div class="view" id="v-dilute">
+<div class="tool">
+<form class="panel" autocomplete="off">
+  <div class="fh">ここに入力</div>
+  <div class="row"><div class="lab"><i class="no">1</i>指定のしかたを選ぶ</div>
+    <div class="seg" id="d-mode"><button type="button" data-m="x">希釈倍率（○倍）</button><button type="button" data-m="ab">混合比（a+b）</button><button type="button" data-m="c">濃度から</button></div></div>
+  <div class="row" id="d-xbox"><label for="d-x"><i class="no">2</i>希釈倍率</label><div class="unit"><input id="d-x" inputmode="decimal" value="100"><span>倍</span></div>
+    <div class="seg" style="margin-top:8px" data-for="d-x"><button type="button" data-x="2">2</button><button type="button" data-x="5">5</button><button type="button" data-x="10">10</button><button type="button" data-x="50">50</button><button type="button" data-x="100">100</button><button type="button" data-x="1000">1000</button></div></div>
+  <div class="row" id="d-abbox" hidden><div class="lab"><i class="no">2</i>混合比（a+b）</div>
+    <div class="two"><div><label for="d-a">a（原液）</label><input id="d-a" inputmode="decimal" value="1"></div>
+    <div><label for="d-b">b（水）</label><input id="d-b" inputmode="decimal" value="99"></div></div></div>
+  <div class="row" id="d-cbox" hidden><div class="lab"><i class="no">2</i>原液と目標の濃度</div>
+    <label for="d-c1">原液の濃度</label><div class="vu" style="margin-bottom:12px"><input id="d-c1" inputmode="decimal" value="1000"><select id="d-c1u"></select></div>
+    <label for="d-c2">目標の濃度</label><div class="vu"><input id="d-c2" inputmode="decimal" value="10"><select id="d-c2u"></select></div>
+    <div id="d-mbox" style="margin-top:12px" hidden><label for="d-m">分子量（mol と質量の単位をまたぐため必要）</label><div class="unit"><input id="d-m" inputmode="decimal" placeholder="例：58.44"><span>g/mol</span></div></div></div>
+  <div class="row"><label for="d-v"><i class="no">3</i>仕上がり量（最後に使う全量フラスコ）</label><div class="unit"><input id="d-v" inputmode="decimal" value="100"><span>mL</span></div>
+    <div class="seg" style="margin-top:8px" data-for="d-v"><button type="button" data-x="1">1</button><button type="button" data-x="5">5</button><button type="button" data-x="10">10</button><button type="button" data-x="25">25</button><button type="button" data-x="50">50</button><button type="button" data-x="100">100</button><button type="button" data-x="200">200</button><button type="button" data-x="500">500</button><button type="button" data-x="1000">1000</button></div></div>
+  <p class="note" style="margin:0">分取量の決め方は、下の「詳細設定」で変えられます。</p>
+<details class="more cond" id="cond"><summary>詳細設定（通常は変更不要）：分取・定容の条件 <b id="c-sum"></b></summary>
+  <div class="row inl"><label for="c-pref" style="margin:0;color:var(--ink);font-weight:500">分取量はなるべく</label><select id="c-pref"><option value="0.5">0.5 mL</option><option value="1">1 mL</option><option value="2">2 mL</option><option value="5" selected>5 mL</option><option value="10">10 mL</option></select><span>以上にする（足りないときは段階を増やす。最大3段階）</span></div>
+  <label class="chk"><input type="checkbox" id="c-syr">マイクロシリンジで µL 単位の分取もする（1〜500 µL）</label>
+  <div class="lab">中間液に使える全量フラスコ（mL）</div>
+  <div class="fl" id="c-fl"></div>
+  <p class="note" style="margin:8px 0 0">0.5 mL 未満の分取は、マイクロシリンジを使うときだけ計算に使います。分取量がホールピペットの容量（1, 2, 5, 10 mL など）になる案を優先します。</p>
+</details>
+</form>
+<div class="panel res" aria-live="polite">
+  <div class="rh">結果（自動で計算）</div>
+  <div class="lab" id="d-lab">原液の分取量</div>
+  <div class="out" id="d-out">–</div>
+  <div class="sub" id="d-sub"></div>
+  <ol class="steps" id="d-steps"></ol>
+  <div class="warn" id="d-warn" hidden></div>
+  <div class="alt" id="d-alt"></div>
+</div>
+</div>
+</div>
+
+<section class="info cols">
+  <div>
+    <h2>計算式</h2>
+    <h3>分取量</h3><div class="formula">分取量 = 目標濃度 × 仕上がり量 ÷ 原液濃度<br>= 仕上がり量 ÷ 希釈倍率</div>
+<h3>段階希釈</h3><div class="formula">全体の倍率 = 1段目の倍率 × 2段目の倍率 × 3段目の倍率</div>
+<p>例：1000倍に薄めて 100 mL 作るとき、1回だと 0.1 mL しか分取できません。原液 5 mL を 500 mL にして（100倍）、その 10 mL を 100 mL にする（10倍）と、合計1000倍になり、どちらも量りやすい量です。このツールは、設定した量（初期値 5 mL）以上を分取できる組み合わせを探します。</p>
+  </div>
+  <div>
+    <h2>よくある質問</h2>
+    <details><summary>「1:100」は100倍ですか、101倍ですか？</summary><p>「100倍希釈」や JIS の「(1+99)」は、原液1に水99を混ぜるので100倍です。「1:100」を原液1＋水100と読む場合は101倍になるため、手順書の表記を確認してください。</p></details>
+<details><summary>段階希釈にするのはどんなとき？</summary><p>1回で希釈すると分取量が小さくなりすぎて正確に量れないときです。分取量が 0.5 mL を下回るような希釈は、2〜3段階に分けると誤差を小さくできます。</p></details>
+<details><summary>マイクロシリンジで分取する場合は？</summary><p>画面上部の「分取・定容の条件」でマイクロシリンジをオンにすると、µL 単位の分取も含めて計算します。</p></details>
+  </div>
+</section>
+<section class="rel"><h2>ほかの計算ツール</h2><ul><li><a href="../acid/">酸・アルカリの調製計算</a></li><li><a href="../standard/">標準液列（検量線）の分取量計算</a></li><li><a href="../internal-standard/">内部標準液の調製計算</a></li><li><a href="../percent/">濃度の単位換算（%・mg/L・mol/L）</a></li></ul></section>
+</div></main>
+
+<footer class="pad"><div class="wrap">市販試薬の濃度・密度は一般的な試薬特級の代表値です。実際の値はラベルや試験成績書で確認してください。計算結果は目安としてご利用ください。</div></footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/dilution.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「1:100」は100倍ですか、101倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "「100倍希釈」や JIS の「(1+99)」は、原液1に水99を混ぜるので100倍です。「1:100」を原液1＋水100と読む場合は101倍になるため、手順書の表記を確認してください。"}}, {"@type": "Question", "name": "段階希釈にするのはどんなとき？", "acceptedAnswer": {"@type": "Answer", "text": "1回で希釈すると分取量が小さくなりすぎて正確に量れないときです。分取量が 0.5 mL を下回るような希釈は、2〜3段階に分けると誤差を小さくできます。"}}, {"@type": "Question", "name": "マイクロシリンジで分取する場合は？", "acceptedAnswer": {"@type": "Answer", "text": "画面上部の「分取・定容の条件」でマイクロシリンジをオンにすると、µL 単位の分取も含めて計算します。"}}]}</script>
+</body>
+</html>
