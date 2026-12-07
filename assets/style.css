@@ -110,6 +110,21 @@ footer{padding-block:24px 40px;color:var(--mute);font-size:13px;border-top:1px s
 .rel a{display:inline-block;border:1px solid var(--edge);border-radius:4px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:15px}
 .rel a:hover{border-color:var(--cobalt);color:var(--cobalt)}
 .lead{font-size:16px;max-width:70ch}
+.art{max-width:760px;margin:0 auto;padding-block:28px 40px;font-size:17px;line-height:1.85}
+.art h2{font-size:24px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+.art h3{font-size:19px;margin:28px 0 8px}
+.art p{margin:0 0 16px}
+.art ul,.art ol{padding-left:1.4em;margin:0 0 16px}
+.art li{margin:4px 0}
+.art .meta{color:var(--mute);font-size:14px;margin:0 0 20px}
+.art .box{background:var(--zone);border-radius:8px;padding:16px 20px;margin:0 0 20px}
+.art .box h3{margin-top:0}
+.art .story{border-left:4px solid var(--warn);background:var(--warnbg);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 20px}
+.art .story h3{margin-top:0;color:var(--warn)}
+.art .cta{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:6px;margin:4px 0 16px}
+.art .cta:hover{opacity:.9}
+.art table{font-size:16px}
+.art td.n{font-size:16px}
 .gl{margin-top:12px}
 .gl dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
 .gl dt{font-weight:700}
