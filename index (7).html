@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>標準液列（検量線）の分取量計算ツール｜中間液も自動で設計</title>
+<meta name="description" content="吸光光度法・ICP・イオンクロマトなどの検量線用に、標準原液（1000 mg/L など）から標準液列を作るときの分取量を計算する無料ツール。中間希釈液を最大3種類まで自動で決め、mg/L・µg/L などの単位をまたいだ計算にも対応。">
+<meta property="og:title" content="標準液列（検量線）の分取量計算ツール｜中間液も自動で設計">
+<meta property="og:description" content="吸光光度法・ICP・イオンクロマトなどの検量線用に、標準原液（1000 mg/L など）から標準液列を作るときの分取量を計算する無料ツール。中間希釈液を最大3種類まで自動で決め、mg/L・µg/L などの単位をまたいだ計算にも対応。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="strip pad"><div class="wrap">
+<a class="brand" href="../">水溶液の濃度計算ツール集</a>
+<h1>標準液列（検量線）の分取量計算</h1>
+<p>標準原液から検量線用の標準液列を作るときの、中間希釈液（使用液）の作り方と、各標準液の分取量を一覧で計算します。10点程度の標準液列にも対応しています。</p>
+<nav class="tabs" id="tabs">
+<a href="../acid/" data-v="acid" aria-current="false">酸・アルカリの調製</a>
+<a href="../dilution/" data-v="dilution" aria-current="false">薄め方・段階希釈</a>
+<a href="../standard/" data-v="standard" aria-current="true">標準液列・分取量</a>
+<a href="../internal-standard/" data-v="internal-standard" aria-current="false">内部標準液</a>
+<a href="../percent/" data-v="percent" aria-current="false">%・mg/L・mol/L換算</a>
+</nav>
+</div></header>
+
+<main class="pad"><div class="wrap">
+<p class="howto">番号の順に白い欄へ入力すると、青い欄に結果が自動で表示されます。</p>
+<details class="more gl"><summary>言葉の意味がわからないとき（用語の説明）</summary><dl><dt>検量線</dt><dd>濃度がわかっている標準液を測って作る、濃度と測定値の関係のグラフ。</dd><dt>中間液（使用液）</dt><dd>原液をいったん薄めて作る、途中の濃さの液。分取量を量りやすくするために使います。</dd><dt>分取</dt><dd>ピペットなどで、決まった量の液をはかり取ること。</dd><dt>定容</dt><dd>全量フラスコの標線まで水を加えて、決まった体積に合わせること。</dd><dt>全量フラスコ</dt><dd>メスフラスコとも呼びます。標線まで入れると決まった体積になる、首の細いフラスコ。</dd><dt>ホールピペット</dt><dd>決まった1つの体積（1, 2, 5, 10 mL など）を正確にはかるピペット。</dd><dt>メスピペット</dt><dd>目盛りが付いていて、いろいろな体積をはかれるピペット。ホールピペットより精度は少し下がります。</dd><dt>マイクロシリンジ</dt><dd>µL（1000分の1 mL）単位の少量をはかる、注射器の形をした器具。</dd></dl></details>
+<!-- 4 標準液列 -->
+<div class="view" id="v-std">
+<div class="tool">
+<form class="panel" autocomplete="off">
+  <div class="fh">ここに入力</div>
+  <div class="row"><label for="s-c0"><i class="no">1</i>標準原液の濃度</label>
+    <div class="vu"><input id="s-c0" inputmode="decimal" value="1000"><select id="s-u"></select></div></div>
+  <div class="row"><label for="s-list"><i class="no">2</i>作りたい標準液の濃度（カンマか改行で区切る）</label>
+    <div class="vu"><textarea id="s-list" rows="3">1, 2, 5, 10, 20, 50, 100, 200, 500, 1000</textarea><select id="s-lu"></select></div>
+    <p class="note" style="margin:6px 0 0" id="s-count"></p></div>
+  <div class="row"><label for="s-v"><i class="no">3</i>各標準液の仕上がり量（全量フラスコ）</label><div class="unit"><input id="s-v" inputmode="decimal" value="100"><span>mL</span></div>
+    <div class="seg" style="margin-top:8px" data-for="s-v"><button type="button" data-x="1">1</button><button type="button" data-x="5">5</button><button type="button" data-x="10">10</button><button type="button" data-x="25">25</button><button type="button" data-x="50">50</button><button type="button" data-x="100">100</button><button type="button" data-x="200">200</button><button type="button" data-x="500">500</button><button type="button" data-x="1000">1000</button></div></div>
+  <div class="row"><div class="lab"><i class="no">4</i>中間希釈液（使用液）</div>
+    <div class="seg" id="s-mode" style="margin-bottom:10px"><button type="button" data-m="auto">自動で決める</button><button type="button" data-m="man">自分で入力</button><button type="button" data-m="none">使わない</button></div>
+    <div id="s-manbox" class="sub-box" hidden>
+      <p class="note" style="margin:0 0 8px">最大3種類。空欄の行は使いません。</p>
+      <div class="mrow"><span>A</span><input id="s-m1" inputmode="decimal" value="10"><select id="s-m1u"></select></div>
+      <div class="mrow"><span>B</span><input id="s-m2" inputmode="decimal" value="0.1"><select id="s-m2u"></select></div>
+      <div class="mrow"><span>C</span><input id="s-m3" inputmode="decimal"><select id="s-m3u"></select></div>
+    </div>
+    <div id="s-vibox" style="margin-top:10px"><label for="s-vi">中間液の量（全量フラスコ）</label><div class="unit"><input id="s-vi" inputmode="decimal" value="100"><span>mL</span></div></div>
+  </div>
+  <div class="row" id="s-mbox" hidden><label for="s-m">分子量（mol と質量の単位をまたぐため必要）</label><div class="unit"><input id="s-m" inputmode="decimal" placeholder="例：58.44"><span>g/mol</span></div></div>
+<details class="more cond" id="cond"><summary>詳細設定（通常は変更不要）：分取・定容の条件 <b id="c-sum"></b></summary>
+  <div class="row inl"><label for="c-pref" style="margin:0;color:var(--ink);font-weight:500">分取量はなるべく</label><select id="c-pref"><option value="0.5">0.5 mL</option><option value="1">1 mL</option><option value="2">2 mL</option><option value="5" selected>5 mL</option><option value="10">10 mL</option></select><span>以上にする（足りないときは段階を増やす。最大3段階）</span></div>
+  <label class="chk"><input type="checkbox" id="c-syr">マイクロシリンジで µL 単位の分取もする（1〜500 µL）</label>
+  <div class="lab">中間液に使える全量フラスコ（mL）</div>
+  <div class="fl" id="c-fl"></div>
+  <p class="note" style="margin:8px 0 0">0.5 mL 未満の分取は、マイクロシリンジを使うときだけ計算に使います。分取量がホールピペットの容量（1, 2, 5, 10 mL など）になる案を優先します。</p>
+</details>
+</form>
+<div class="panel res" aria-live="polite">
+  <div class="rh">結果（自動で計算）</div>
+  <div class="lab" id="s-plab">中間液の作り方</div>
+  <ol class="prep" id="s-prep"></ol>
+  <div class="lab">標準液列の分取量</div>
+  <p class="note" id="s-unit" style="margin:0 0 4px"></p>
+  <p class="note" id="s-legend" style="margin:0 0 6px"></p>
+  <div class="scroll"><table id="s-tab"></table></div>
+  <div class="calc" id="s-calc"></div>
+  <div class="warn" id="s-warn" hidden></div>
+</div>
+</div>
+</div>
+
+<section class="info cols">
+  <div>
+    <h2>計算式</h2>
+    <h3>各標準液の分取量</h3><div class="formula">分取量 = 標準液の濃度 × 仕上がり量 ÷ 分取元（原液・中間液）の濃度</div>
+<h3>中間希釈液</h3><div class="formula">中間液の分取量 = 中間液の濃度 × 中間液の量 ÷ 原液の濃度</div>
+<p>例：1000 mg/L の原液 1 mL を 100 mL に定容すると 10 mg/L の中間液になります。この中間液 5 mL を 100 mL にすると 0.5 mg/L（500 µg/L）です。</p>
+  </div>
+  <div>
+    <h2>よくある質問</h2>
+    <details><summary>中間希釈液を作るのはなぜ？</summary><p>1000 mg/L の原液から µg/L レベルの標準液を直接作ると、分取量が数 µL になり正確に量れません。いったん薄めた中間液を作ると、ホールピペットやメスピペットで量れる量になり、誤差が小さくなります。</p></details>
+<details><summary>中間液は何種類必要ですか？</summary><p>標準液列の濃度範囲が広いほど多く必要です。このツールは、分取量がなるべく設定した量（初期値 5 mL）以上で、濃度がきりのいい値になるように、中間液を最大3種類まで自動で組み立てます。自分で決めた中間液の濃度を入れることもできます。</p></details>
+<details><summary>標準液の単位が原液と違う場合は？</summary><p>原液は mg/L、標準液列は µg/L のように、単位を別々に選べます。mol/L と mg/L のように単位の種類がまたがるときは、分子量を入れてください。</p></details>
+  </div>
+</section>
+<section class="rel"><h2>ほかの計算ツール</h2><ul><li><a href="../acid/">酸・アルカリの調製計算</a></li><li><a href="../dilution/">希釈計算（薄め方・段階希釈）</a></li><li><a href="../internal-standard/">内部標準液の調製計算</a></li><li><a href="../percent/">濃度の単位換算（%・mg/L・mol/L）</a></li></ul></section>
+</div></main>
+
+<footer class="pad"><div class="wrap">市販試薬の濃度・密度は一般的な試薬特級の代表値です。実際の値はラベルや試験成績書で確認してください。計算結果は目安としてご利用ください。</div></footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/standard.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "中間希釈液を作るのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "1000 mg/L の原液から µg/L レベルの標準液を直接作ると、分取量が数 µL になり正確に量れません。いったん薄めた中間液を作ると、ホールピペットやメスピペットで量れる量になり、誤差が小さくなります。"}}, {"@type": "Question", "name": "中間液は何種類必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "標準液列の濃度範囲が広いほど多く必要です。このツールは、分取量がなるべく設定した量（初期値 5 mL）以上で、濃度がきりのいい値になるように、中間液を最大3種類まで自動で組み立てます。自分で決めた中間液の濃度を入れることもできます。"}}, {"@type": "Question", "name": "標準液の単位が原液と違う場合は？", "acceptedAnswer": {"@type": "Answer", "text": "原液は mg/L、標準液列は µg/L のように、単位を別々に選べます。mol/L と mg/L のように単位の種類がまたがるときは、分子量を入れてください。"}}]}</script>
+</body>
+</html>
